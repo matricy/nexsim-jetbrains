@@ -1,0 +1,21 @@
+{
+  "name": "nexsim-vhdl-textmate",
+  "version": "0.2.0",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vhdl",
+        "aliases": ["VHDL", "vhdl"],
+        "extensions": [".vhd", ".vhdl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vhdl",
+        "scopeName": "source.vhdl",
+        "path": "./syntaxes/vhdl.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="0" x2="8" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1D20"/>
+      <stop offset="100%" stop-color="#141517"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="8" y1="3.5" x2="8" y2="12.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5A5F69"/>
+      <stop offset="100%" stop-color="#3C4048"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="1.8" y1="8" x2="14.2" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.15"/>
+      <stop offset="22%" stop-color="#D1FAE5" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#D1FAE5" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="16" height="16" rx="3.2" fill="url(#bg)"/>
+  <path d="M2.8 12.2 L4.4 4.3 Q4.55 3.8 5.05 3.8 L6.8 3.8 Q7.25 3.8 7.5 4.25 L9.3 7.8 L10.1 4.3 Q10.25 3.8 10.75 3.8 L13.2 3.8 L11.6 11.7 Q11.45 12.2 10.95 12.2 L9.2 12.2 Q8.75 12.2 8.5 11.75 L6.35 7.4 L5.55 11.7 Q5.4 12.2 4.9 12.2 Z" fill="url(#letter)"/>
+  <path d="M1.8 8.0 L5.6 8.0 L6.0 6.2 L8.3 6.2 L8.3 8.0 L14.2 8.0" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="miter"/>
+  <path d="M1.8 8.0 L5.6 8.0 L6.0 6.2 L8.3 6.2 L8.3 8.0 L14.2 8.0" stroke="url(#pulse)" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="miter"/>
+</svg>

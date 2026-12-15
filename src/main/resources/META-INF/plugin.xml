@@ -1,0 +1,55 @@
+<idea-plugin>
+    <id>dev.nexsim.vhdl</id>
+    <name>Nexsim VHDL</name>
+    <vendor url="https://nexsim.dev">Nexsim</vendor>
+
+    <description><![CDATA[
+        <p><b>Early Access &mdash; Active Development:</b> Full IEEE 1076-2008 coverage is not complete yet, so some unimplemented VHDL constructs will surface as informational diagnostics (<a href="https://nexsim.dev/docs/reference/supported-features/">Supported Features</a> &middot; <a href="https://nexsim.dev/docs/reference/limitations/">Known Limitations</a>). <code>nex-lsp</code> is built on the same VHDL front end as the <a href="https://nexsim.dev">Nexsim</a> simulator &mdash; part of a unified modern EDA toolchain for engineers and AI agents &mdash; so language coverage expands across your editor and simulations together with every release.</p>
+        <p>VHDL language support for JetBrains IDEs powered by <code>nex-lsp</code>:</p>
+        <ul>
+            <li>Live syntax and semantic diagnostics across multi-file workspaces (<code>nex.toml</code> or zero-config)</li>
+            <li>Hover documentation, go-to-definition, find references, document highlights, and rename</li>
+            <li>Scope- and package-aware code completion, document symbols, semantic tokens, and folding</li>
+            <li>VHDL syntax highlighting and automatic <code>nex-lsp</code> binary download</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lsp</depends>
+    <depends optional="true" config-file="nexsim-textmate.xml">org.jetbrains.plugins.textmate</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.lsp.integrationProvider
+            implementation="dev.nexsim.vhdl.NexLspIntegrationProvider"/>
+
+        <applicationService
+            serviceImplementation="dev.nexsim.vhdl.NexsimSettings"/>
+
+        <applicationConfigurable
+            parentId="tools"
+            instance="dev.nexsim.vhdl.NexsimConfigurable"
+            id="dev.nexsim.vhdl.settings"
+            displayName="Nexsim VHDL"/>
+
+        <notificationGroup
+            id="Nexsim VHDL"
+            displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="dev.nexsim.vhdl.DownloadLsp"
+            class="dev.nexsim.vhdl.NexsimDownloadLspAction"
+            text="Download / Update Nexsim VHDL Language Server"
+            description="Download the latest nex-lsp binary from GitHub Releases and restart">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action
+            id="dev.nexsim.vhdl.RestartLsp"
+            class="dev.nexsim.vhdl.NexsimRestartLspAction"
+            text="Restart Nexsim VHDL Language Server"
+            description="Restart active nex-lsp instances for the current project">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
